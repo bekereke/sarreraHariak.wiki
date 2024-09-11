@@ -18,4 +18,111 @@ Javaz multiataza erabiltzeko, **_Thread_** klasea erabili behar dugu (hau da, in
 
 
 ![](https://jarroba.com/wp-content/uploads/2014/05/MultiHilos_Jarroba_Diagrama_de_clases.jpg)
-Lehen hurbilpena baino ez da honakoa programazio paraleloak ulertzeko, eta, horregatik, ez ditugu ikusiko Thread klaseko metodo guztiak nola erabili behar diren, baina erakutsiko dizkizuegu badaudela jakin dezazuen, eta, gainera, haien izenaz balia zaitezkete.
+
+Lehen hurbilpena baino ez da honakoa programazio paraleloak ulertzeko, eta, horregatik, ez ditugu ikusiko Thread klaseko metodo guztiak nola erabili behar diren, baina erakutsiko dizkizuegu badaudela jakin dezazuen, eta, gainera, haien izenaz balia zaitezkete. Adibide bidez ikasiko ditugu aldeak, programa bat multiataza darabilena, eta, bestea ordea, gabe. Nola exekutatuko bakoitza?
+
+
+## Supermerkatuarena
+
+supermerkatu baten kobrantza-prozesua simulatuko dugu; hau da, bezero batzuk produktuz betetako orga batekin doaz eta kutxazain batek produktuak kobratzen dizkie, banan-banan kutxa erregistratzailearen eskanerretik pasatuz. Kasu horretan, kutxazainak bezeroari egindako erosketa prozesatu behar du, hau da, lehenengo 1 bezeroari kobratzen dio, gero 2 bezeroari, eta horrela hurrenez hurren. Horretarako, "Kutxazain" klase bat eta "Bezero" klase bat definituko ditugu. Klase horrek "osoko array" bat izango du, erosi dituen produktuak eta kutxazainak produktua eskanerretik pasatzeko behar duen denbora adierazteko; hau da, array bat badugu [1,3,5], bezeroak 3 produktu erosi dituela eta kutxazainak 1 '1 segundo' produktua, 2 '3 segundo' produktua eta 3 produktua prozesatzeko "5 segundo" behar dituela esan nahi du, eta, beraz, bezeroari erosketa guztia kobratzeko "9 segundo" beharko ditu.
+
+Adibide hau azalduta, klase hauek nola definitu ditugun ikusiko dugu:
+
+"Cajera.java" klasea:
+
+`
+public class Cajera {
+
+	private String nombre;
+
+	// Constructor, getter y setter
+
+	public void procesarCompra(Cliente cliente, long timeStamp) {
+
+		System.out.println("La cajera " + this.nombre + 
+				" COMIENZA A PROCESAR LA COMPRA DEL CLIENTE " + cliente.getNombre() + 
+				" EN EL TIEMPO: " + (System.currentTimeMillis() - timeStamp) / 1000	+
+				"seg");
+
+		for (int i = 0; i < cliente.getCarroCompra().length; i++) { 
+				this.esperarXsegundos(cliente.getCarroCompra()[i]); 
+				System.out.println("Procesado el producto " + (i + 1) +  
+				" ->Tiempo: " + (System.currentTimeMillis() - timeStamp) / 1000 + 
+				"seg");
+		}
+
+		System.out.println("La cajera " + this.nombre + " HA TERMINADO DE PROCESAR " + 
+				cliente.getNombre() + " EN EL TIEMPO: " + 
+				(System.currentTimeMillis() - timeStamp) / 1000 + "seg");
+
+	}
+
+
+	private void esperarXsegundos(int segundos) {
+		try {
+			Thread.sleep(segundos * 1000);
+		} catch (InterruptedException ex) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+}
+`
+
+"Cliente.java" klasea:
+
+`
+public class Cliente {
+
+	private String nombre;
+	private int[] carroCompra;
+
+	// Constructor, getter y setter
+
+}
+`
+
+Proposatutako programa hori bi bezerorekin eta prozesu bakarrarekin exekutatuko bagenu (hori da normalean egiten dena), lehenengo aurreneko bezeroaren erosketa prozesatuko litzateke eta, ondoren, bigarren bezeroarena. Hortik, 1. bezeroaren + 2. bezeroaren denbora batu beharra exekuzioa bukatzerako. Jarraian, programa abiarazteko Main metodoa nola programatzen dugun ikusiko dugu. _**KONTUZ**: Kutxazain klaseko bi objektu jarri baditugu ere (1. kutxa eta 2. kutxa), horrek ez du esan nahi bi kutxazain independente ditugunik. Izan ere, hari beraren barruan, lehenik eta behin, kutxazainaren metodoak exekutatzen dira, eta, ondoren, kutxazainaren metodoak. Beraz, prozesamendu mailan, kutxazain bakarra izango bagenu bezala da:_
+
+"Main.java" klasea:
+
+`
+public class Main {
+
+	public static void main(String[] args) {
+
+		Cliente cliente1 = new Cliente("Cliente 1", new int[] { 2, 2, 1, 5, 2, 3 });
+		Cliente cliente2 = new Cliente("Cliente 2", new int[] { 1, 3, 5, 1, 1 });
+
+		Cajera cajera1 = new Cajera("Cajera 1");
+		Cajera cajera2 = new Cajera("Cajera 2");
+
+		// Tiempo inicial de referencia
+		long initialTime = System.currentTimeMillis();
+
+		cajera1.procesarCompra(cliente1, initialTime);
+		cajera2.procesarCompra(cliente2, initialTime);
+	}
+}
+`
+
+Jasoko dena ondorengoa litzateke: 
+
+`
+La cajera Cajera 1 COMIENZA A PROCESAR LA COMPRA DEL CLIENTE Cliente 1 EN EL TIEMPO: 0seg
+Procesado el producto 1 ->Tiempo: 2seg
+Procesado el producto 2 ->Tiempo: 4seg
+Procesado el producto 3 ->Tiempo: 5seg
+Procesado el producto 4 ->Tiempo: 10seg
+Procesado el producto 5 ->Tiempo: 12seg
+Procesado el producto 6 ->Tiempo: 15seg
+La cajera Cajera 1 HA TERMINADO DE PROCESAR Cliente 1 EN EL TIEMPO: 15seg
+La cajera Cajera 2 COMIENZA A PROCESAR LA COMPRA DEL CLIENTE Cliente 2 EN EL TIEMPO: 15seg
+Procesado el producto 1 ->Tiempo: 16seg
+Procesado el producto 2 ->Tiempo: 19seg
+Procesado el producto 3 ->Tiempo: 24seg
+Procesado el producto 4 ->Tiempo: 25seg
+Procesado el producto 5 ->Tiempo: 26seg
+La cajera Cajera 2 HA TERMINADO DE PROCESAR Cliente 2 EN EL TIEMPO: 26seg
+`
+
