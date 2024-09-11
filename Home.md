@@ -217,5 +217,14 @@ Adibide honetan ikusten dugunez, bi kutxazainek bezeroen erosketa modu paraleloa
 
 ![](https://jarroba.com/wp-content/uploads/2014/05/Compra_2_hilos.png)
 
+Gauza bera egiteko beste modu bat, baina "Thread" klasetik heredatu gabe, "Runnable" interfazea inplementatzea da. Kasu honetan, Thread klaseko metodoak ez ditugu erabiliko eta ezingo ditugu gehiegi idatzi, ez baitugu "run ()" metodoa baino gehiago idatzi beharko. Probatu nahi? To, emaitzak berdina behar luke!
+
+
+## Ondorioak
+
+
+Multiataza ulertzeko nahiko erraza da. Azken emaitza aldatu gabe hainbat gauza aldi berean egitean du gakoa. Sarreran esanda bezala, dena ezin da paralelizatu, eta askotan zaila izaten da aplikazio baten barruan prozesuak paralelizatzeko modua aurkitzea, aplikazio horrek aplikazio horren emaitzan eraginik izan gabe; beraz, kontzeptua ulerterraza izan arren, kasu praktiko batean aplikatzea zaila izan daiteke, aplikazioaren emaitzak eraginik izan ez dezan.
+
+Bestalde, konkurrentziaren, multiatazaren eta gainerakoen gai horiek ikusten hasten zaretenontzat, ez kezkatu hasieran horrelako arazoak programatzea kostatzen bazaizue. Izan ere, multiatazaz gain, herentzia eta interfazeak ere nahasten dira, hasieran asimilatzeko zailak direnak. Beraz, pixkanaka joatea baina oso argi izatea multiataza oso erabilgarria dela eta aplikazio eraginkorragoak eta errendimendu hobea ematen dutenak egiteko aplikatu behar dela.
 
 
