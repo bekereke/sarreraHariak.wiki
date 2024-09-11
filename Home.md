@@ -24,13 +24,11 @@ Lehen hurbilpena baino ez da honakoa programazio paraleloak ulertzeko, eta, horr
 
 ## Supermerkatuarena
 
-supermerkatu baten kobrantza-prozesua simulatuko dugu; hau da, bezero batzuk produktuz betetako orga batekin doaz eta kutxazain batek produktuak kobratzen dizkie, banan-banan kutxa erregistratzailearen eskanerretik pasatuz. Kasu horretan, kutxazainak bezeroari egindako erosketa prozesatu behar du, hau da, lehenengo 1 bezeroari kobratzen dio, gero 2 bezeroari, eta horrela hurrenez hurren. Horretarako, "Kutxazain" klase bat eta "Bezero" klase bat definituko ditugu. Klase horrek "osoko array" bat izango du, erosi dituen produktuak eta kutxazainak produktua eskanerretik pasatzeko behar duen denbora adierazteko; hau da, array bat badugu [1,3,5], bezeroak 3 produktu erosi dituela eta kutxazainak 1 '1 segundo' produktua, 2 '3 segundo' produktua eta 3 produktua prozesatzeko "5 segundo" behar dituela esan nahi du, eta, beraz, bezeroari erosketa guztia kobratzeko "9 segundo" beharko ditu.
+Supermerkatu baten kobrantza-prozesua simulatuko dugu; hau da, bezero batzuk produktuz betetako orga batekin doaz eta kutxazain batek produktuak kobratzen dizkie, banan-banan kutxa erregistratzailearen eskanerretik pasatuz. Kasu horretan, kutxazainak bezeroari egindako erosketa prozesatu behar du, hau da, lehenengo 1 bezeroari kobratzen dio, gero 2 bezeroari, eta horrela hurrenez hurren. Horretarako, "Kutxazain" klase bat eta "Bezero" klase bat definituko ditugu. Klase horrek "osoko array" bat izango du, erosi dituen produktuak eta kutxazainak produktua eskanerretik pasatzeko behar duen denbora adierazteko; hau da, array bat badugu [1,3,5], bezeroak 3 produktu erosi dituela eta kutxazainak 1 '1 segundo' produktua, 2 '3 segundo' produktua eta 3 produktua prozesatzeko "5 segundo" behar dituela esan nahi du, eta, beraz, bezeroari erosketa guztia kobratzeko "9 segundo" beharko ditu.
 
 Adibide hau azalduta, klase hauek nola definitu ditugun ikusiko dugu:
 
 "Cajera.java" klasea:
-
-`
 public class Cajera {
 
 	private String nombre;
@@ -67,7 +65,6 @@ public class Cajera {
 	}
 
 }
-`
 
 "Cliente.java" klasea:
 
