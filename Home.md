@@ -212,3 +212,10 @@ Orain, ikusiko dugu zein izango litzatekeen exekuzio horren emaitza, eta egiazta
     Procesado el producto 6 del cliente Cliente 1->Tiempo: 15seg
     La cajera Cajera 1 HA TERMINADO DE PROCESAR Cliente 1 EN EL TIEMPO: 15seg
 
+
+Adibide honetan ikusten dugunez, bi kutxazainek bezeroen erosketa modu paraleloan prozesatuko balute bezala gertatzen da, eta aplikazioaren emaitzak ez du aldaketarik izango azken emaitzan, hau da, bezeroen erosketa guztiak modu independentean prozesatzean. Grafikoki ikusten da programak honako hau egin duela bi hari desberdinetan:
+
+![](https://jarroba.com/wp-content/uploads/2014/05/Compra_2_hilos.png)
+
+
+
